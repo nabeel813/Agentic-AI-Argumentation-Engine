@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>AI Debate Arena</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.debate-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    padding:20px;
+    border-radius:12px;
+    line-height:1.7;
+}
+
+.pro{
+    background:#1e3a8a;
+}
+
+.con{
+    background:#7f1d1d;
+}
+
+.round-title{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.judge{
+    margin-top:40px;
+    padding:25px;
+    background:#14532d;
+    border-radius:12px;
+}
+
+.hidden{
+    display:none;
+}
+
+.cursor{
+    display:inline-block;
+    width:10px;
+    background:white;
+    margin-left:3px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+.back{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚔ AI Debate Arena</h1>
+
+<h2 style="text-align:center;">Topic: {{topic}}</h2>
+
+
+<div class="debate-grid">
+
+<div class="card pro">
+<div class="round-title">🤖 PRO - Round 1</div>
+<p id="pro1" class="hidden" data-text="{{pro1}}"></p>
+</div>
+
+<div class="card con">
+<div class="round-title">🤖 CON - Round 1</div>
+<p id="con1" class="hidden" data-text="{{con1}}"></p>
+</div>
+
+
+<div class="card pro">
+<div class="round-title">PRO Rebuttal - Round 2</div>
+<p id="pro2" class="hidden" data-text="{{pro2}}"></p>
+</div>
+
+<div class="card con">
+<div class="round-title">CON Rebuttal - Round 2</div>
+<p id="con2" class="hidden" data-text="{{con2}}"></p>
+</div>
+
+
+<div class="card pro">
+<div class="round-title">PRO Final - Round 3</div>
+<p id="pro3" class="hidden" data-text="{{pro3}}"></p>
+</div>
+
+<div class="card con">
+<div class="round-title">CON Final - Round 3</div>
+<p id="con3" class="hidden" data-text="{{con3}}"></p>
+</div>
+
+</div>
+
+
+<div class="judge">
+<h2>⚖ Judge Decision</h2>
+<p id="judge" class="hidden" data-text="{{judge}}"></p>
+</div>
+
+
+<div class="back">
+<form action="/">
+<button type="submit">Start New Debate</button>
+</form>
+</div>
+
+</div>
+
+
+<script>
+
+const steps = ["pro1","con1","pro2","con2","pro3","con3","judge"];
+
+let index = 0;
+
+function typeWriter(element, text, i, callback){
+
+    if(i < text.length){
+
+        element.innerHTML = text.substring(0,i+1) + '<span class="cursor"></span>';
+
+        setTimeout(function(){
+            typeWriter(element,text,i+1,callback);
+        },20);
+
+    } else {
+
+        element.innerHTML = text;
+
+        setTimeout(callback,800);
+
+    }
+
+}
+
+function startTyping(){
+
+    if(index >= steps.length) return;
+
+    let element = document.getElementById(steps[index]);
+
+    let text = element.dataset.text;
+
+    element.style.display="block";
+
+    index++;
+
+    typeWriter(element,text,0,startTyping);
+
+}
+
+startTyping();
+
+</script>
+
+</body>
+</html>

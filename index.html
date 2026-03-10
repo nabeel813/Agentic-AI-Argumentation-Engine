@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>AI Debate Arena</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h1{
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+p{
+    color: #cbd5f5;
+    margin-bottom: 30px;
+}
+
+input{
+    width: 400px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+button{
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚔ AI Debate Arena</h1>
+
+<p>Enter a topic and watch AI models debate each other</p>
+
+<form action="/debate" method="POST">
+
+<input
+type="text"
+name="topic"
+placeholder="Example: Messi vs Ronaldo"
+required
+>
+
+<br>
+
+<button type="submit">
+Generate Debate
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
